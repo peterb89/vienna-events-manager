@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h1 class="display-4">Global <span class="text-red">Events</span></h1>
+            <p class="text-secondary">Discover the most exclusive music, sport, and art events in Vienna.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <a href="{{ path('app_event_new') }}" class="btn btn-red px-4 py-2">Create Event</a>
+        </div>
+    </div>
+
+    {# Filter section #}
+    <div class="mb-5 d-flex flex-wrap gap-2 justify-content-center">
+        <a href="{{ path('app_event_index') }}" class="btn btn-outline-light btn-sm px-4">All</a>
+        <a href="{{ path('app_event_index', {type: 'Music'}) }}" class="btn btn-outline-red btn-sm px-4">Music</a>
+        <a href="{{ path('app_event_index', {type: 'Sport'}) }}" class="btn btn-outline-red btn-sm px-4">Sport</a>
+        <a href="{{ path('app_event_index', {type: 'Movie'}) }}" class="btn btn-outline-red btn-sm px-4">Movie</a>
+        <a href="{{ path('app_event_index', {type: 'Theater'}) }}" class="btn btn-outline-red btn-sm px-4">Theater</a>
+        <a href="{{ path('app_event_index', {type: 'Art'}) }}" class="btn btn-outline-red btn-sm px-4">Art</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for event in events %}
+        <div class="col">
+            <div class="card h-100 bg-dark text-white border-0 shadow" style="background-color: #1e1e1e !important;">
+                <div style="position: relative;">
+                    <img src="{{ event.image }}" class="card-img-top" alt="{{ event.name }}" style="height: 240px; object-fit: cover; opacity: 0.8;">
+                    <span class="badge bg-danger" style="position: absolute; top: 15px; right: 15px; border-radius: 0; padding: 8px 15px;">{{ event.type }}</span>
+                </div>
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-2">{{ event.name }}</h4>
+                    
+                    {# Egyszerűsített kiíratás: mivel string, azt írja ki, amit az adatbázisba beírtál #}
+                    <p class="text-red mb-3 small fw-bold">
+                        {{ event.dateTime }}
+                    </p>
+
+                    <p class="card-text text-secondary small" style="height: 4.5em; overflow: hidden;">
+                        {{ event.description }}
+                    </p>
+                    <p class="small text-white-50"><i class="bi bi-geo-alt"></i> {{ event.city }}, {{ event.address }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 p-4 pt-0 d-flex gap-2">
+                    <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-red btn-sm flex-grow-1">Details</a>
+                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-outline-light btn-sm">Edit</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}
